@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%233e2723'/%3E%3Cpath d='M18 24h22v12a11 11 0 0 1-22 0V24zm22 3h4a5 5 0 0 1 0 10h-4' fill='none' stroke='%23f59e0b' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M15 48h28' stroke='%23fef3c7' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E"
+  />
+  <title>Brew & Bean — Local Cafe</title>
+  <style>
+    :root {
+      --coffee: #3e2723;
+      --accent: #d97706;
+      --cream: #fffbeb;
+      --text: #1f2937;
+      --muted: #6b7280;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: system-ui, sans-serif; color: var(--text); line-height: 1.6; }
+    .container { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+
+    /* Navbar */
+    header { background: var(--coffee); color: #fff; position: sticky; top: 0; z-index: 10; }
+    .nav { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; }
+    .logo { font-size: 1.3rem; font-weight: 700; color: #fff; text-decoration: none; }
+    .nav-links { display: flex; gap: 24px; list-style: none; }
+    .nav-links a { color: #fef3c7; text-decoration: none; font-weight: 500; }
+    .menu-toggle { display: none; background: none; border: none; color: #fff; font-size: 1.5rem; cursor: pointer; }
+
+    /* Hero */
+    .hero { background: var(--cream); text-align: center; padding: 80px 20px; }
+    .hero h1 { font-size: 2.4rem; color: var(--coffee); margin-bottom: 12px; }
+    .hero p { color: var(--muted); max-width: 520px; margin: 0 auto 24px; }
+    .btn { display: inline-block; background: var(--accent); color: #fff; padding: 12px 24px; border-radius: 6px; text-decoration: none; font-weight: 600; }
+
+    /* Menu */
+    section { padding: 64px 0; }
+    h2 { text-align: center; font-size: 1.8rem; color: var(--coffee); margin-bottom: 24px; }
+    .filter-btns { display: flex; justify-content: center; gap: 10px; margin-bottom: 30px; }
+    .filter-btn { padding: 8px 16px; border: 1px solid var(--coffee); background: #fff; color: var(--coffee); border-radius: 20px; cursor: pointer; font-weight: 600; }
+    .filter-btn.active { background: var(--coffee); color: #fff; }
+    .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+    .menu-item { border: 1px solid #e5e7eb; border-radius: 10px; padding: 20px; display: flex; justify-content: space-between; align-items: flex-start; }
+    .price { font-weight: 700; color: var(--accent); }
+
+    /* Location */
+    .location { background: var(--cream); }
+    .loc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: center; }
+    .map-box { background: #e5e7eb; height: 220px; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: var(--muted); font-weight: 600; border: 2px dashed #cbd5e1; }
+
+    footer { background: var(--coffee); color: #fef3c7; text-align: center; padding: 20px; font-size: 0.9rem; }
+
+    @media (max-width: 700px) {
+      .menu-toggle { display: block; }
+      .nav-links { display: none; flex-direction: column; position: absolute; top: 60px; left: 0; width: 100%; background: var(--coffee); padding: 16px 20px; }
+      .nav-links.open { display: flex; }
+      .loc-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">Brew & Bean</a>
+      <button class="menu-toggle" id="menuToggle">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#location">Visit Us</a></li>
+        <li><a href="../index.html">← Back to Portfolio</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>Freshly Roasted Coffee, Every Morning</h1>
+    <p>Artisanal espresso, handmade pastries, and a quiet corner to work or unwind.</p>
+    <a href="#menu" class="btn">Explore Menu</a>
+  </section>
+
+  <section id="menu" class="container">
+    <h2>Our Menu</h2>
+    <div class="filter-btns">
+      <button class="filter-btn active" data-category="all">All</button>
+      <button class="filter-btn" data-category="coffee">Coffee</button>
+      <button class="filter-btn" data-category="pastry">Pastries</button>
+    </div>
+    <div class="menu-grid" id="menuGrid">
+      <div class="menu-item" data-category="coffee">
+        <div><h3>Cappuccino</h3><p>Rich espresso with velvety steamed milk</p></div>
+        <span class="price">$4.50</span>
+      </div>
+      <div class="menu-item" data-category="coffee">
+        <div><h3>Iced Cold Brew</h3><p>Slow-steeped 18-hour single origin brew</p></div>
+        <span class="price">$4.00</span>
+      </div>
+      <div class="menu-item" data-category="pastry">
+        <div><h3>Butter Croissant</h3><p>Flaky, golden, baked fresh at 6 AM</p></div>
+        <span class="price">$3.50</span>
+      </div>
+      <div class="menu-item" data-category="pastry">
+        <div><h3>Blueberry Muffin</h3><p>Soft crumb loaded with wild blueberries</p></div>
+        <span class="price">$3.75</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="location" class="location">
+    <div class="container loc-grid">
+      <div>
+        <h2 style="text-align:left;">Visit Us</h2>
+        <p><strong>Address:</strong> 124 Maple Street, Downtown</p>
+        <p><strong>Hours:</strong> Mon–Sun, 7:00 AM – 8:00 PM</p>
+        <p><strong>Phone:</strong> (555) 123-4567</p>
+      </div>
+      <div class="map-box">Interactive Map Embed Area</div>
+    </div>
+  </section>
+
+  <footer>© 2026 Brew & Bean Cafe — Demo Website</footer>
+
+  <script>
+    const toggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+    toggle.addEventListener("click", () => navLinks.classList.toggle("open"));
+
+    const buttons = document.querySelectorAll(".filter-btn");
+    const items = document.querySelectorAll(".menu-item");
+
+    buttons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        buttons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const cat = btn.dataset.category;
+        items.forEach(item => {
+          item.style.display = (cat === "all" || item.dataset.category === cat) ? "flex" : "none";
+        });
+      });
+    });
+  </script>
+</body>
+</html>

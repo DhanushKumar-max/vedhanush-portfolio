@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f172a'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='%2338bdf8' stroke-width='3'/%3E%3Cpath d='M35 14L19 35h12l-2 15 16-21H33l2-15z' fill='%2338bdf8'/%3E%3C/svg%3E"
+  />
+  <title>PulseFlow — Product Landing Page</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #334155;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(8px);
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .nav { display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-weight: 800; font-size: 1.25rem; color: var(--accent); text-decoration: none; }
+    .nav-links { display: flex; align-items: center; gap: 20px; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.92rem; font-weight: 500; }
+    .nav-links a:hover { color: #fff; }
+
+    /* Hero */
+    .hero { text-align: center; padding: 84px 0 64px; }
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+    .hero h1 { font-size: 2.75rem; max-width: 720px; margin: 0 auto 16px; line-height: 1.15; }
+    .hero p { color: var(--muted); max-width: 560px; margin: 0 auto 30px; font-size: 1.1rem; }
+    .hero-btns { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+
+    .cta-btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #0f172a;
+      font-weight: 700;
+      padding: 13px 26px;
+      border-radius: 8px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: background 0.2s;
+    }
+    .cta-btn:hover { background: var(--accent-hover); }
+
+    .outline-btn {
+      display: inline-block;
+      background: transparent;
+      color: #fff;
+      font-weight: 600;
+      padding: 13px 26px;
+      border-radius: 8px;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: background 0.2s;
+    }
+    .outline-btn:hover { background: var(--surface); }
+
+    /* Sections */
+    .section { padding: 64px 0; }
+    h2 { text-align: center; font-size: 2rem; margin-bottom: 12px; }
+    .section-sub { text-align: center; color: var(--muted); margin-bottom: 32px; }
+
+    /* Billing Toggle */
+    .billing-toggle {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 36px;
+    }
+    .toggle-btn {
+      padding: 8px 18px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .toggle-btn.active {
+      background: var(--accent);
+      color: #0f172a;
+      border-color: var(--accent);
+    }
+
+    /* Pricing */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+    .plan {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+    }
+    .plan.featured { border: 2px solid var(--accent); }
+    .plan-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
+    }
+    .price { font-size: 2.3rem; font-weight: 800; margin: 12px 0; color: #fff; }
+    .price span { font-size: 0.95rem; font-weight: 500; color: var(--muted); }
+    .plan ul { list-style: none; margin: 18px 0 28px; color: var(--muted); flex: 1; }
+    .plan li { margin-bottom: 10px; font-size: 0.95rem; }
+    .plan-btn { width: 100%; text-align: center; }
+
+    /* FAQ */
+    .faq-list { max-width: 700px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+    .faq-item { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .faq-q {
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      color: #fff;
+      padding: 18px 20px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .faq-a { display: none; padding: 0 20px 18px; color: var(--muted); font-size: 0.95rem; }
+    .faq-item.open .faq-a { display: block; }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      max-width: 420px;
+      width: 100%;
+      padding: 28px;
+    }
+    .modal-box h3 { margin-bottom: 8px; }
+    .modal-box p { color: var(--muted); font-size: 0.9rem; margin-bottom: 18px; }
+    .modal-box input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: #fff;
+      margin-bottom: 12px;
+      font-size: 0.95rem;
+    }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 8px; }
+
+    footer {
+      text-align: center;
+      padding: 32px 20px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 640px) {
+      .hero h1 { font-size: 2rem; }
+      .nav-links a.hide-mobile { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">PulseFlow</a>
+      <nav class="nav-links">
+        <a href="#pricing" class="hide-mobile">Pricing</a>
+        <a href="#faq" class="hide-mobile">FAQ</a>
+        <a href="../index.html">← Back to Portfolio</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero container">
+    <span class="badge">Built for Freelancers & Agencies</span>
+    <h1>Automate Your Client Workflows in Minutes</h1>
+    <p>Track tasks, send invoices, and share live progress updates from one fast workspace.</p>
+    <div class="hero-btns">
+      <a href="#pricing" class="cta-btn">See Pricing Plans</a>
+      <a href="#faq" class="outline-btn">Read FAQ</a>
+    </div>
+  </section>
+
+  <section id="pricing" class="section container">
+    <h2>Simple, Transparent Pricing</h2>
+    <p class="section-sub">Switch between monthly and yearly billing anytime.</p>
+
+    <div class="billing-toggle">
+      <button type="button" class="toggle-btn active" id="monthlyBtn">Monthly</button>
+      <button type="button" class="toggle-btn" id="yearlyBtn">Yearly (Save 20%)</button>
+    </div>
+
+    <div class="pricing-grid">
+      <div class="plan">
+        <span class="plan-tag">Personal</span>
+        <h3>Starter</h3>
+        <p class="price" data-monthly="0" data-yearly="0">$0<span>/mo</span></p>
+        <ul>
+          <li>✓ Up to 3 active projects</li>
+          <li>✓ Basic task boards</li>
+          <li>✓ Email support</li>
+        </ul>
+        <button type="button" class="outline-btn plan-btn" data-plan="Starter">Get Started Free</button>
+      </div>
+
+      <div class="plan featured">
+        <span class="plan-tag">Most Popular</span>
+        <h3>Pro</h3>
+        <p class="price" data-monthly="19" data-yearly="15">$19<span>/mo</span></p>
+        <ul>
+          <li>✓ Unlimited projects & clients</li>
+          <li>✓ Automated invoicing</li>
+          <li>✓ Custom client portals</li>
+        </ul>
+        <button type="button" class="cta-btn plan-btn" data-plan="Pro">Choose Pro</button>
+      </div>
+
+      <div class="plan">
+        <span class="plan-tag">Growing Teams</span>
+        <h3>Team</h3>
+        <p class="price" data-monthly="49" data-yearly="39">$49<span>/mo</span></p>
+        <ul>
+          <li>✓ Everything in Pro</li>
+          <li>✓ Up to 10 team members</li>
+          <li>✓ Priority 24/7 support</li>
+        </ul>
+        <button type="button" class="outline-btn plan-btn" data-plan="Team">Choose Team</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="section container">
+    <h2>Frequently Asked Questions</h2>
+    <p class="section-sub">Click any question below to view the answer.</p>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button type="button" class="faq-q">Can I cancel my subscription anytime? <span>+</span></button>
+        <div class="faq-a">Yes. You can downgrade or cancel directly from your billing settings with zero cancellation fees.</div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q">Do I need a credit card for the Starter plan? <span>+</span></button>
+        <div class="faq-a">No credit card is required. You can start building and managing projects immediately.</div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q">Does it work on mobile devices? <span>+</span></button>
+        <div class="faq-a">Yes, PulseFlow is fully responsive across phones, tablets, and desktop browsers.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Plan Signup Modal -->
+  <div class="modal-overlay" id="signupModal">
+    <div class="modal-box">
+      <h3 id="modalHeading">Start your Pro plan</h3>
+      <p>Enter your work email to start your 14-day free trial.</p>
+      <form id="signupForm">
+        <input type="email" id="signupEmail" placeholder="you@company.com" required />
+        <p id="signupStatus" style="color:#38bdf8; margin-bottom:10px;"></p>
+        <div class="modal-actions">
+          <button type="button" class="outline-btn" id="closeModalBtn">Cancel</button>
+          <button type="submit" class="cta-btn">Start Trial</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer>© 2026 PulseFlow — Demo Landing Page</footer>
+
+  <script>
+    // 1. Monthly / Yearly Billing Toggle
+    const monthlyBtn = document.getElementById("monthlyBtn");
+    const yearlyBtn = document.getElementById("yearlyBtn");
+    const prices = document.querySelectorAll(".price");
+
+    function setBilling(mode) {
+      monthlyBtn.classList.toggle("active", mode === "monthly");
+      yearlyBtn.classList.toggle("active", mode === "yearly");
+      prices.forEach(p => {
+        const amount = mode === "monthly" ? p.dataset.monthly : p.dataset.yearly;
+        p.innerHTML = `$${amount}<span>/mo</span>`;
+      });
+    }
+
+    monthlyBtn.addEventListener("click", () => setBilling("monthly"));
+    yearlyBtn.addEventListener("click", () => setBilling("yearly"));
+
+    // 2. Plan Selection Modal
+    const modal = document.getElementById("signupModal");
+    const modalHeading = document.getElementById("modalHeading");
+    const signupForm = document.getElementById("signupForm");
+    const signupStatus = document.getElementById("signupStatus");
+
+    document.querySelectorAll(".plan-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        modalHeading.textContent = `Start your ${btn.dataset.plan} plan`;
+        signupStatus.textContent = "";
+        modal.classList.add("open");
+      });
+    });
+
+    document.getElementById("closeModalBtn").addEventListener("click", () => {
+      modal.classList.remove("open");
+      signupForm.reset();
+    });
+
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) modal.classList.remove("open");
+    });
+
+    signupForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      signupStatus.textContent = "Success! Check your inbox for your trial link.";
+      signupForm.reset();
+    });
+
+    // 3. FAQ Accordion
+    document.querySelectorAll(".faq-q").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const item = btn.parentElement;
+        item.classList.toggle("open");
+        btn.querySelector("span").textContent = item.classList.contains("open") ? "−" : "+";
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpsPanel — Business Dashboard UI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='26' fill='%23ffffff'%3EOP%3C/text%3E%3C/svg%3E"
+  />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .modal-enter { animation: modalIn 0.18s ease-out forwards; }
+    @keyframes modalIn {
+      from { opacity: 0; transform: scale(0.96) translateY(6px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .toast-enter { animation: toastIn 0.22s ease-out forwards; }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased">
+
+  <div class="min-h-screen flex">
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebarBackdrop" class="fixed inset-0 bg-slate-900/50 z-30 hidden lg:hidden"></div>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-64 bg-slate-950 text-slate-300 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-in-out">
+      <!-- Brand -->
+      <div class="h-16 px-6 flex items-center justify-between border-b border-slate-800/80">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center text-white font-bold text-sm shadow-sm">
+            OP
+          </div>
+          <span class="text-white font-semibold tracking-tight text-base">OpsPanel</span>
+        </div>
+        <button id="closeSidebarBtn" class="lg:hidden text-slate-400 hover:text-white p-1" aria-label="Close sidebar">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="flex-1 px-3 py-5 space-y-1 text-sm font-medium">
+        <p class="px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-2">Workspace</p>
+        <button data-nav-filter="All" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-lg bg-indigo-600/15 text-indigo-400">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+          Overview
+        </button>
+        <button data-nav-filter="Active" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:bg-slate-900 hover:text-white transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          Active Projects
+        </button>
+        <button data-nav-filter="Pending" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:bg-slate-900 hover:text-white transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          Pending Proposals
+        </button>
+        <button data-nav-filter="Completed" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:bg-slate-900 hover:text-white transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          Completed
+        </button>
+      </nav>
+
+      <!-- Bottom Actions -->
+      <div class="p-4 border-t border-slate-800/80 space-y-2">
+        <button id="resetDemoBtn" class="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-lg text-xs font-medium text-slate-400 hover:text-white hover:bg-slate-900 border border-slate-800 transition">
+          Reset Demo Data
+        </button>
+        <a href="../index.html" class="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold text-white bg-slate-800 hover:bg-slate-700 transition">
+          ← Back to Portfolio
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Sticky Topbar -->
+      <header class="sticky top-0 z-20 h-16 bg-white/90 backdrop-blur border-b border-slate-200 px-4 sm:px-8 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <button id="openSidebarBtn" class="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100" aria-label="Open menu">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+          <div>
+            <h1 class="text-lg font-bold text-slate-900 leading-tight">Client & Project Dashboard</h1>
+            <p class="text-xs text-slate-500 hidden sm:block">Manage clients, track project budgets, and update statuses in real time.</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2.5">
+          <button id="exportCsvBtn" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 transition shadow-xs">
+            <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+            Export CSV
+          </button>
+          <button id="openAddModalBtn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] transition shadow-sm">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+            Add Client
+          </button>
+        </div>
+      </header>
+
+      <!-- Page Body -->
+      <main class="flex-1 p-4 sm:p-8 max-w-7xl w-full mx-auto space-y-6">
+
+        <!-- KPI Summary Cards -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+          <div class="bg-white p-5 rounded-xl border border-slate-200/80 shadow-xs">
+            <div class="flex items-center justify-between">
+              <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Total Clients</p>
+              <span class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              </span>
+            </div>
+            <p id="kpiTotal" class="text-2xl font-bold text-slate-900 mt-3">0</p>
+            <p class="text-xs text-slate-500 mt-1">All registered accounts</p>
+          </div>
+
+          <div class="bg-white p-5 rounded-xl border border-slate-200/80 shadow-xs">
+            <div class="flex items-center justify-between">
+              <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Active Projects</p>
+              <span class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+              </span>
+            </div>
+            <p id="kpiActive" class="text-2xl font-bold text-emerald-600 mt-3">0</p>
+            <p class="text-xs text-slate-500 mt-1">Currently in progress</p>
+          </div>
+
+          <div class="bg-white p-5 rounded-xl border border-slate-200/80 shadow-xs">
+            <div class="flex items-center justify-between">
+              <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Completed</p>
+              <span class="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              </span>
+            </div>
+            <p id="kpiCompleted" class="text-2xl font-bold text-blue-600 mt-3">0</p>
+            <p class="text-xs text-slate-500 mt-1">Delivered to clients</p>
+          </div>
+
+          <div class="bg-white p-5 rounded-xl border border-slate-200/80 shadow-xs">
+            <div class="flex items-center justify-between">
+              <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Total Pipeline</p>
+              <span class="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              </span>
+            </div>
+            <p id="kpiRevenue" class="text-2xl font-bold text-slate-900 mt-3">$0</p>
+            <p class="text-xs text-slate-500 mt-1">Combined project budgets</p>
+          </div>
+        </section>
+
+        <!-- Client Table Card -->
+        <section class="bg-white rounded-xl border border-slate-200/80 shadow-xs overflow-hidden">
+          <!-- Table Toolbar -->
+          <div class="p-4 sm:p-5 border-b border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <!-- Status Filter Pills -->
+            <div class="flex items-center gap-1.5 flex-wrap" id="statusFilterGroup">
+              <button data-status="All" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white transition">All</button>
+              <button data-status="Active" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition">Active</button>
+              <button data-status="Pending" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition">Pending</button>
+              <button data-status="Completed" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition">Completed</button>
+            </div>
+
+            <!-- Search Input -->
+            <div class="relative w-full md:w-72">
+              <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/></svg>
+              <input
+                type="text"
+                id="searchInput"
+                placeholder="Search client, company, project..."
+                class="w-full pl-9 pr-3 py-2 text-sm border border-slate-200 rounded-lg bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition"
+              />
+            </div>
+          </div>
+
+          <!-- Responsive Table -->
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-50/80 border-b border-slate-200 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                  <th class="py-3.5 px-5">Client</th>
+                  <th class="py-3.5 px-5">Company</th>
+                  <th class="py-3.5 px-5">Project</th>
+                  <th class="py-3.5 px-5">Budget</th>
+                  <th class="py-3.5 px-5">Due Date</th>
+                  <th class="py-3.5 px-5">Status</th>
+                  <th class="py-3.5 px-5 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="tableBody" class="divide-y divide-slate-100 text-sm"></tbody>
+            </table>
+          </div>
+
+          <!-- Table Footer -->
+          <div class="px-5 py-3.5 bg-slate-50/60 border-t border-slate-200 flex items-center justify-between text-xs text-slate-500">
+            <span id="showingCount">Showing 0 records</span>
+            <span>Changes auto-saved locally</span>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Create / Edit Client Modal -->
+  <div id="clientModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-[2px] p-4">
+    <div class="modal-enter bg-white w-full max-w-lg rounded-2xl shadow-xl border border-slate-200 overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+        <h2 id="modalTitle" class="text-base font-bold text-slate-900">Add New Client</h2>
+        <button id="closeModalBtn" class="text-slate-400 hover:text-slate-700 p-1 rounded-lg hover:bg-slate-100 transition" aria-label="Close modal">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <form id="clientForm" class="p-6 space-y-4">
+        <input type="hidden" id="recordId" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="clientName" class="block text-xs font-semibold text-slate-700 mb-1.5">Client Name *</label>
+            <input type="text" id="clientName" required placeholder="e.g. Ananya Rao" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div>
+            <label for="clientEmail" class="block text-xs font-semibold text-slate-700 mb-1.5">Email *</label>
+            <input type="email" id="clientEmail" required placeholder="ananya@company.com" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="company" class="block text-xs font-semibold text-slate-700 mb-1.5">Company *</label>
+            <input type="text" id="company" required placeholder="e.g. GreenLeaf Co" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div>
+            <label for="project" class="block text-xs font-semibold text-slate-700 mb-1.5">Project Name *</label>
+            <input type="text" id="project" required placeholder="e.g. Landing Page" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <label for="budget" class="block text-xs font-semibold text-slate-700 mb-1.5">Budget ($) *</label>
+            <input type="number" id="budget" required min="0" step="50" placeholder="1500" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div>
+            <label for="dueDate" class="block text-xs font-semibold text-slate-700 mb-1.5">Due Date *</label>
+            <input type="date" id="dueDate" required class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div>
+            <label for="status" class="block text-xs font-semibold text-slate-700 mb-1.5">Status *</label>
+            <select id="status" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="Active">Active</option>
+              <option value="Pending">Pending</option>
+              <option value="Completed">Completed</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="pt-3 flex items-center justify-end gap-2.5 border-t border-slate-100">
+          <button type="button" id="cancelModalBtn" class="px-4 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 transition">
+            Cancel
+          </button>
+          <button type="submit" id="saveBtn" class="px-4 py-2 text-sm font-semibold text-white bg-indigo-600 rounded-lg hover:bg-indigo-700 transition shadow-xs">
+            Save Client
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div id="deleteModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-[2px] p-4">
+    <div class="modal-enter bg-white w-full max-w-sm rounded-2xl shadow-xl border border-slate-200 p-6 text-center">
+      <div class="w-11 h-11 rounded-full bg-rose-50 text-rose-600 flex items-center justify-center mx-auto mb-3">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+      </div>
+      <h3 class="text-base font-bold text-slate-900">Delete Client Record?</h3>
+      <p id="deleteMessage" class="text-sm text-slate-500 mt-1.5">This action cannot be undone.</p>
+      <div class="mt-6 flex items-center justify-center gap-2.5">
+        <button id="cancelDeleteBtn" class="px-4 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 transition">
+          Cancel
+        </button>
+        <button id="confirmDeleteBtn" class="px-4 py-2 text-sm font-semibold text-white bg-rose-600 rounded-lg hover:bg-rose-700 transition">
+          Yes, Delete
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 space-y-2"></div>
+
+  <script>
+    // Default seed data
+    const DEFAULT_RECORDS = [
+      { id: "c1", name: "Ananya Rao", email: "ananya@greenleaf.co", company: "GreenLeaf Co", project: "Responsive Landing Page", budget: 1450, dueDate: "2026-12-10", status: "Active" },
+      { id: "c2", name: "Marcus Chen", email: "m.chen@swiftpay.io", company: "SwiftPay", project: "Admin Portal UI", budget: 3200, dueDate: "2026-11-22", status: "Completed" },
+      { id: "c3", name: "Priya Nair", email: "priya@studiok.design", company: "Studio K", project: "Portfolio Redesign", budget: 1800, dueDate: "2026-12-18", status: "Active" },
+      { id: "c4", name: "David Miller", email: "david@peakfit.com", company: "Peak Fitness", project: "Class Booking App", budget: 2400, dueDate: "2026-12-28", status: "Pending" },
+      { id: "c5", name: "Sofia Alvarez", email: "sofia@lunabakery.com", company: "Luna Bakery", project: "E-Commerce Storefront", budget: 2750, dueDate: "2026-11-15", status: "Completed" }
+    ];
+
+    const STORAGE_KEY = "opspanel_clients_v1";
+    let records = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [...DEFAULT_RECORDS];
+    let activeStatusFilter = "All";
+    let searchTerm = "";
+    let pendingDeleteId = null;
+
+    // DOM Elements
+    const tableBody = document.getElementById("tableBody");
+    const searchInput = document.getElementById("searchInput");
+    const showingCount = document.getElementById("showingCount");
+    const kpiTotal = document.getElementById("kpiTotal");
+    const kpiActive = document.getElementById("kpiActive");
+    const kpiCompleted = document.getElementById("kpiCompleted");
+    const kpiRevenue = document.getElementById("kpiRevenue");
+
+    // Modals & Forms
+    const clientModal = document.getElementById("clientModal");
+    const clientForm = document.getElementById("clientForm");
+    const modalTitle = document.getElementById("modalTitle");
+    const saveBtn = document.getElementById("saveBtn");
+    const deleteModal = document.getElementById("deleteModal");
+    const deleteMessage = document.getElementById("deleteMessage");
+
+    // Sidebar Mobile Controls
+    const sidebar = document.getElementById("sidebar");
+    const sidebarBackdrop = document.getElementById("sidebarBackdrop");
+
+    function toggleSidebar(open) {
+      sidebar.classList.toggle("-translate-x-full", !open);
+      sidebarBackdrop.classList.toggle("hidden", !open);
+    }
+
+    document.getElementById("openSidebarBtn").addEventListener("click", () => toggleSidebar(true));
+    document.getElementById("closeSidebarBtn").addEventListener("click", () => toggleSidebar(false));
+    sidebarBackdrop.addEventListener("click", () => toggleSidebar(false));
+
+    // Utility: Prevent XSS in rendered strings
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // Utility: Get initials for avatar
+    function getInitials(name) {
+      return name.split(" ").map(n => n[0]).join("").slice(0, 2).toUpperCase();
+    }
+
+    // Utility: Persist to localStorage
+    function saveToStorage() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+    }
+
+    // Utility: Toast Notification
+    function showToast(message, type = "success") {
+      const container = document.getElementById("toastContainer");
+      const toast = document.createElement("div");
+      const color = type === "danger" ? "bg-rose-600" : "bg-slate-900";
+      toast.className = `toast-enter ${color} text-white text-xs font-medium px-4 py-3 rounded-xl shadow-lg flex items-center gap-2`;
+      toast.innerHTML = `<span>${escapeHtml(message)}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => toast.remove(), 2600);
+    }
+
+    // Update KPI Cards
+    function updateKPIs() {
+      kpiTotal.textContent = records.length;
+      kpiActive.textContent = records.filter(r => r.status === "Active").length;
+      kpiCompleted.textContent = records.filter(r => r.status === "Completed").length;
+      const totalBudget = records.reduce((sum, r) => sum + (Number(r.budget) || 0), 0);
+      kpiRevenue.textContent = `$${totalBudget.toLocaleString()}`;
+    }
+
+    // Render Table Rows
+    function renderTable() {
+      const filtered = records.filter(r => {
+        const matchesStatus = activeStatusFilter === "All" || r.status === activeStatusFilter;
+        const term = searchTerm.toLowerCase();
+        const matchesSearch =
+          r.name.toLowerCase().includes(term) ||
+          r.email.toLowerCase().includes(term) ||
+          r.company.toLowerCase().includes(term) ||
+          r.project.toLowerCase().includes(term) ||
+          r.status.toLowerCase().includes(term);
+        return matchesStatus && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        tableBody.innerHTML = `
+          <tr>
+            <td colspan="7" class="py-12 text-center">
+              <p class="text-sm font-semibold text-slate-700">No matching client records found</p>
+              <p class="text-xs text-slate-500 mt-1">Try adjusting your search or filter, or add a new client.</p>
+            </td>
+          </tr>
+        `;
+      } else {
+        tableBody.innerHTML = filtered.map(row => {
+          const badgeClass =
+            row.status === "Active" ? "bg-emerald-50 text-emerald-700 ring-emerald-600/20" :
+            row.status === "Completed" ? "bg-blue-50 text-blue-700 ring-blue-600/20" :
+            "bg-amber-50 text-amber-700 ring-amber-600/20";
+
+          return `
+            <tr class="hover:bg-slate-50/80 transition">
+              <td class="py-3.5 px-5">
+                <div class="flex items-center gap-3">
+                  <div class="w-9 h-9 rounded-full bg-indigo-100 text-indigo-700 font-semibold text-xs flex items-center justify-center shrink-0">
+                    ${escapeHtml(getInitials(row.name))}
+                  </div>
+                  <div>
+                    <div class="font-semibold text-slate-900">${escapeHtml(row.name)}</div>
+                    <div class="text-xs text-slate-500">${escapeHtml(row.email)}</div>
+                  </div>
+                </div>
+              </td>
+              <td class="py-3.5 px-5 font-medium text-slate-700">${escapeHtml(row.company)}</td>
+              <td class="py-3.5 px-5 text-slate-600">${escapeHtml(row.project)}</td>
+              <td class="py-3.5 px-5 font-semibold text-slate-900">$${Number(row.budget).toLocaleString()}</td>
+              <td class="py-3.5 px-5 text-slate-500 text-xs">${escapeHtml(row.dueDate)}</td>
+              <td class="py-3.5 px-5">
+                <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold ring-1 ring-inset ${badgeClass}">
+                  ${escapeHtml(row.status)}
+                </span>
+              </td>
+              <td class="py-3.5 px-5 text-right whitespace-nowrap">
+                <button onclick="openEditModal('${row.id}')" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-700 hover:text-indigo-600 hover:bg-indigo-50 transition" title="Edit">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                  Edit
+                </button>
+                <button onclick="openDeleteModal('${row.id}')" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-500 hover:text-rose-600 hover:bg-rose-50 transition ml-1" title="Delete">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                  Delete
+                </button>
+              </td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      showingCount.textContent = `Showing ${filtered.length} of ${records.length} records`;
+      updateKPIs();
+    }
+
+    // Filter Pill & Sidebar Sync
+    function setStatusFilter(status) {
+      activeStatusFilter = status;
+
+      document.querySelectorAll(".filter-pill").forEach(btn => {
+        const isActive = btn.dataset.status === status;
+        btn.className = isActive
+          ? "filter-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white transition"
+          : "filter-pill px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition";
+      });
+
+      document.querySelectorAll(".nav-item").forEach(btn => {
+        const isActive = btn.dataset.navFilter === status;
+        btn.className = isActive
+          ? "nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-lg bg-indigo-600/15 text-indigo-400"
+          : "nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:bg-slate-900 hover:text-white transition";
+      });
+
+      renderTable();
+    }
+
+    document.querySelectorAll(".filter-pill").forEach(btn => {
+      btn.addEventListener("click", () => setStatusFilter(btn.dataset.status));
+    });
+
+    document.querySelectorAll(".nav-item").forEach(btn => {
+      btn.addEventListener("click", () => {
+        setStatusFilter(btn.dataset.navFilter);
+        toggleSidebar(false);
+      });
+    });
+
+    searchInput.addEventListener("input", (e) => {
+      searchTerm = e.target.value.trim();
+      renderTable();
+    });
+
+    // Modal Helpers
+    function openClientModal() {
+      clientModal.classList.remove("hidden");
+      clientModal.classList.add("flex");
+    }
+
+    function closeClientModal() {
+      clientModal.classList.add("hidden");
+      clientModal.classList.remove("flex");
+      clientForm.reset();
+      document.getElementById("recordId").value = "";
+    }
+
+    // CREATE: Open Empty Modal
+    document.getElementById("openAddModalBtn").addEventListener("click", () => {
+      modalTitle.textContent = "Add New Client";
+      saveBtn.textContent = "Create Client";
+      document.getElementById("recordId").value = "";
+      document.getElementById("dueDate").value = new Date().toISOString().split("T")[0];
+      openClientModal();
+    });
+
+    // UPDATE: Open Pre-filled Modal
+    window.openEditModal = function (id) {
+      const record = records.find(r => r.id === id);
+      if (!record) return;
+
+      modalTitle.textContent = "Edit Client Details";
+      saveBtn.textContent = "Update Client";
+      document.getElementById("recordId").value = record.id;
+      document.getElementById("clientName").value = record.name;
+      document.getElementById("clientEmail").value = record.email;
+      document.getElementById("company").value = record.company;
+      document.getElementById("project").value = record.project;
+      document.getElementById("budget").value = record.budget;
+      document.getElementById("dueDate").value = record.dueDate;
+      document.getElementById("status").value = record.status;
+
+      openClientModal();
+    };
+
+    document.getElementById("closeModalBtn").addEventListener("click", closeClientModal);
+    document.getElementById("cancelModalBtn").addEventListener("click", closeClientModal);
+    clientModal.addEventListener("click", (e) => { if (e.target === clientModal) closeClientModal(); });
+
+    // Submit Create / Update Form
+    clientForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const id = document.getElementById("recordId").value;
+
+      const payload = {
+        id: id || "c_" + Date.now(),
+        name: document.getElementById("clientName").value.trim(),
+        email: document.getElementById("clientEmail").value.trim(),
+        company: document.getElementById("company").value.trim(),
+        project: document.getElementById("project").value.trim(),
+        budget: Number(document.getElementById("budget").value) || 0,
+        dueDate: document.getElementById("dueDate").value,
+        status: document.getElementById("status").value
+      };
+
+      if (id) {
+        records = records.map(r => (r.id === id ? payload : r));
+        showToast(`Updated ${payload.name}`);
+      } else {
+        records.unshift(payload);
+        showToast(`Added ${payload.name} to directory`);
+      }
+
+      saveToStorage();
+      renderTable();
+      closeClientModal();
+    });
+
+    // DELETE: Open Confirmation Modal
+    window.openDeleteModal = function (id) {
+      const record = records.find(r => r.id === id);
+      if (!record) return;
+      pendingDeleteId = id;
+      deleteMessage.textContent = `Are you sure you want to remove ${record.name} (${record.company})?`;
+      deleteModal.classList.remove("hidden");
+      deleteModal.classList.add("flex");
+    };
+
+    function closeDeleteModal() {
+      pendingDeleteId = null;
+      deleteModal.classList.add("hidden");
+      deleteModal.classList.remove("flex");
+    }
+
+    document.getElementById("cancelDeleteBtn").addEventListener("click", closeDeleteModal);
+    deleteModal.addEventListener("click", (e) => { if (e.target === deleteModal) closeDeleteModal(); });
+
+    document.getElementById("confirmDeleteBtn").addEventListener("click", () => {
+      if (!pendingDeleteId) return;
+      const target = records.find(r => r.id === pendingDeleteId);
+      records = records.filter(r => r.id !== pendingDeleteId);
+      saveToStorage();
+      renderTable();
+      closeDeleteModal();
+      if (target) showToast(`Deleted ${target.name}`, "danger");
+    });
+
+    // Export CSV
+    document.getElementById("exportCsvBtn").addEventListener("click", () => {
+      const headers = ["Client Name", "Email", "Company", "Project", "Budget", "Due Date", "Status"];
+      const rows = records.map(r => [r.name, r.email, r.company, r.project, r.budget, r.dueDate, r.status]);
+      const csv = [headers, ...rows]
+        .map(row => row.map(val => `"${String(val).replace(/"/g, '""')}"`).join(","))
+        .join("\n");
+
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "opspanel-clients.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Exported clients to CSV");
+    });
+
+    // Reset Demo Data
+    document.getElementById("resetDemoBtn").addEventListener("click", () => {
+      records = [...DEFAULT_RECORDS];
+      saveToStorage();
+      setStatusFilter("All");
+      searchInput.value = "";
+      searchTerm = "";
+      renderTable();
+      showToast("Demo data restored");
+    });
+
+    // Close modals on Escape key
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeClientModal();
+        closeDeleteModal();
+      }
+    });
+
+    // Initial Render
+    renderTable();
+  </script>
+</body>
+</html>
