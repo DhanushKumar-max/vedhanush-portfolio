@@ -3,231 +3,405 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>V E Dhanush Kumar — Freelance Web &amp; Angular Developer</title>
+  <meta name="description" content="V E Dhanush Kumar — Freelance Web & Angular Developer crafting high-converting business websites, Bento-grid UIs, and automated email & WhatsApp lead workflows." />
+  <title>V E Dhanush Kumar — Freelance Web &amp; Angular Studio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
   <link
     rel="icon"
     type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231e293b'/%3E%3Cpath d='M24 22L14 32l10 10M40 22l10 10-10 10M35 18l-6 28' fill='none' stroke='%2338bdf8' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230284c7'/%3E%3Cstop offset='100%25' stop-color='%234f46e5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='%23090d16'/%3E%3Cpath d='M24 22L14 32l10 10M40 22l10 10-10 10M35 18l-6 28' fill='none' stroke='url(%23g)' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
   />
 </head>
 <body>
 
-  <!-- Glass Navigation -->
-  <header class="navbar">
-    <div class="container nav-content">
-      <a href="#" class="logo">
-        <span class="logo-badge">&lt;/&gt;</span>
-        <span>V E Dhanush Kumar</span>
-      </a>
-      <nav>
-        <ul class="nav-links">
-          <li><a href="#services">Services</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#pricing">Pricing</a></li>
-          <li><a href="#contact">Contact</a></li>
-          <li>
-            <a href="https://wa.me/919515569733?text=Hi%20Dhanush%2C%20I%20visited%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer" class="btn-small">
-              WhatsApp Me
+  <!-- Top Announcement Strip -->
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <span class="top-badge">2026 Slots Open</span>
+      <p>Launching high-converting business websites &amp; Angular apps starting at <strong>₹500</strong> — <a href="#contact">Book a free 15-min scope chat →</a></p>
+    </div>
+  </div>
+
+  <!-- Floating Liquid-Glass Navigation -->
+  <header class="navbar-wrap" id="navbarWrap">
+    <div class="container">
+      <div class="navbar" id="navbar">
+        <a href="#" class="logo">
+          <span class="logo-badge">&lt;/&gt;</span>
+          <div class="logo-text">
+            <strong>V E Dhanush Kumar</strong>
+            <span>Web &amp; Angular Studio &amp; MERN STACK </span>
+          </div>
+        </a>
+
+        <button
+          type="button"
+          class="mobile-menu-btn"
+          id="mobileMenuBtn"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <nav id="navMenu" class="nav-menu">
+          <ul class="nav-links">
+            <li><a href="#services" class="nav-item">Capabilities</a></li>
+            <li><a href="#projects" class="nav-item">Live Work</a></li>
+            <li><a href="#process" class="nav-item">Process</a></li>
+            <li><a href="#pricing" class="nav-item">Pricing</a></li>
+            <li><a href="#contact" class="nav-item">Contact</a></li>
+          </ul>
+          <div class="nav-cta-group">
+            <a
+              href="https://wa.me/919515569733?text=Hi%20Dhanush%2C%20I%20visited%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-nav-wa"
+            >
+              <span class="wa-dot"></span> WhatsApp
             </a>
-          </li>
-        </ul>
-      </nav>
+            <a href="#contact" class="btn-nav-primary">Start Project</a>
+          </div>
+        </nav>
+      </div>
     </div>
   </header>
 
-  <!-- Hero Section -->
+  <!-- Executive Split Hero Section -->
   <section class="hero">
-    <div class="hero-glow"></div>
-    <div class="container hero-inner">
-      <div class="availability-pill">
-        <span class="pulse-dot"></span>
-        Available for Freelance &amp; Custom Web Projects
+    <div class="hero-mesh"></div>
+    <div class="hero-grid-bg"></div>
+
+    <div class="container hero-grid">
+      <!-- Left Column: Copy & CTAs -->
+      <div class="hero-content reveal">
+        <div class="availability-pill">
+          <span class="pulse-dot"></span>
+          Available for Freelance &amp; Custom Web Builds
+        </div>
+
+        <h1>
+          Websites engineered to <span class="gradient-text">win client trust</span> and automate leads.
+        </h1>
+
+        <p class="hero-subtitle">
+          I design and build fast, conversion-focused business websites, landing pages, and Angular applications—wired with instant email confirmations and WhatsApp lead routing.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#projects" class="btn-primary">Explore Live Demos →</a>
+          <a href="#pricing" class="btn-secondary">Starter Packages</a>
+        </div>
+
+        <div class="hero-trust-row">
+          <div class="trust-stat">
+            <strong>6+</strong>
+            <span>Live Interactive Demos</span>
+          </div>
+          <div class="stat-sep"></div>
+          <div class="trust-stat">
+            <strong>₹500+</strong>
+            <span>Transparent Start</span>
+          </div>
+          <div class="stat-sep"></div>
+          <div class="trust-stat">
+            <strong>&lt; 24h</strong>
+            <span>Direct Turnaround</span>
+          </div>
+        </div>
       </div>
 
-      <h1>
-        I build <span class="gradient-text">modern, reliable websites</span> that help businesses grow online.
-      </h1>
+      <!-- Right Column: Interactive Browser Showcase Card -->
+      <div class="hero-visual reveal">
+        <div class="browser-window">
+          <div class="browser-header">
+            <div class="browser-dots">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="browser-url">vedhanush-portfolio.vercel.app</div>
+            <span class="browser-status">● Live</span>
+          </div>
+          <div class="browser-body">
+            <div class="mock-kpi-row">
+              <div class="mock-kpi">
+                <span class="mock-label">Page Speed</span>
+                <strong>99 / 100</strong>
+                <span class="mock-trend up">▲ Core Web Vitals</span>
+              </div>
+              <div class="mock-kpi">
+                <span class="mock-label">Lead Capture</span>
+                <strong>Dual-Sync</strong>
+                <span class="mock-trend blue">Gmail + WhatsApp</span>
+              </div>
+            </div>
 
-      <p class="hero-subtitle">
-        Freelance Frontend &amp; Web Developer crafting responsive business websites, landing pages, and Angular applications—complete with automated email &amp; WhatsApp lead workflows.
-      </p>
-
-      <div class="hero-actions">
-        <a href="#projects" class="btn-primary">Explore Live Work →</a>
-        <a href="#pricing" class="btn-secondary">View Budget Plans</a>
-        <a href="https://wa.me/919515569733?text=Hi%20Dhanush%2C%20I%20visited%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer" class="btn-whatsapp">
-          Chat on WhatsApp
-        </a>
-      </div>
-
-      <div class="hero-metrics">
-        <div class="metric">
-          <strong>6+</strong>
-          <span>Live Web Demos</span>
-        </div>
-        <div class="metric-divider"></div>
-        <div class="metric">
-          <strong>₹500+</strong>
-          <span>Budget-Friendly Start</span>
-        </div>
-        <div class="metric-divider"></div>
-        <div class="metric">
-          <strong>&lt; 24h</strong>
-          <span>Direct Response</span>
+<div class="mock-feature-list">
+              <div class="mock-row">
+                <span class="mock-icon">⚡</span>
+                <div>
+                  <strong>Full-Stack MERN, Angular &amp; SQL</strong>
+                  <p>React, Angular, Node, Express, MongoDB &amp; SQL</p>
+                </div>
+                <span class="mock-pill">Ready</span>
+              </div>
+              <div class="mock-row">
+                <span class="mock-icon">✉️</span>
+                <div>
+                  <strong>Instant Lead Delivery</strong>
+                  <p>Direct Gmail notification on form submit</p>
+                </div>
+                <span class="mock-pill green">Active</span>
+              </div>
+              <div class="mock-row">
+                <span class="mock-icon">💬</span>
+                <div>
+                  <strong>One-Tap WhatsApp Handoff</strong>
+                  <p>Direct pre-filled business inquiry routing</p>
+                </div>
+                <span class="mock-pill">24/7</span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Services Section -->
+  <!-- Tech Stack & Capabilities Ribbon -->
+ <!-- Tech Stack & Capabilities Ribbon -->
+  <div class="tech-ribbon">
+    <div class="container ribbon-inner">
+      <span class="ribbon-title">Core Full-Stack &amp; Integrations:</span>
+      <div class="ribbon-tags">
+        <span class="tag-highlight">Full-Stack MERN &amp; MEAN</span>
+        <span>HTML5 &amp; CSS3</span>
+        <span>JavaScript (ES6+) &amp; TypeScript</span>
+        <span>React</span>
+        <span>Angular</span>
+        <span>Node.js &amp; Express.js</span>
+        <span>MongoDB &amp; SQL</span>
+        <span>Tailwind CSS</span>
+        <span>Automated Email &amp; WhatsApp</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bento Grid Capabilities Section -->
   <section id="services" class="section">
     <div class="container">
-      <div class="section-head">
+      <div class="section-head reveal">
         <span class="eyebrow">Capabilities</span>
-        <h2 class="section-title">What I Can Build For You</h2>
-        <p class="section-desc">Clean design, fast performance, and seamless customer communication built in.</p>
+        <h2 class="section-title">Everything Your Business Needs Online</h2>
+        <p class="section-desc">Structured around clarity, mobile responsiveness, and effortless customer follow-up.</p>
       </div>
 
-      <div class="grid-3">
-        <div class="card service-card">
-          <div class="service-icon">🌐</div>
-          <h3>Business &amp; Portfolio Websites</h3>
-          <p>Responsive, trustworthy websites for local businesses, restaurants, startups, and professionals designed to convert visitors.</p>
+      <div class="bento-grid">
+        <!-- Large Dominant Bento Card -->
+        <div class="bento-card bento-wide bento-dark reveal">
+          <div class="bento-badge">Flagship Service</div>
+          <h3>High-Converting Business &amp; Brand Websites</h3>
+          <p>Custom multi-section websites tailored for restaurants, clinics, startups, and consultants. Built with clean typography, persuasive layout hierarchy, and fast mobile loading so first-time visitors become paying clients.</p>
+          <div class="bento-chips">
+            <span>Custom UI/UX</span>
+            <span>Mobile-First</span>
+            <span>SEO Ready</span>
+            <span>Free SSL &amp; Hosting</span>
+          </div>
         </div>
 
-        <div class="card service-card">
-          <div class="service-icon">⚡</div>
-          <h3>Landing Pages &amp; Angular Apps</h3>
-          <p>High-converting promotional pages and interactive Angular/TypeScript web applications with modern UI architecture.</p>
+        <!-- Accent Bento Card -->
+        <div class="bento-card bento-accent reveal">
+          <div class="bento-icon">🔗</div>
+          <h3>Automated Email &amp; WhatsApp Workflows</h3>
+          <p>Never miss a lead. Every inquiry automatically notifies your inbox, displays an instant confirmation summary, and offers one-tap WhatsApp chat.</p>
         </div>
 
-        <div class="card service-card">
-          <div class="service-icon">🔗</div>
-          <h3>End-to-End Email &amp; WhatsApp Setup</h3>
-          <p>Automated inquiry forms, instant client email confirmations, WhatsApp chat routing, and UI bug fixes.</p>
+        <!-- Standard Bento Card 1 -->
+        <div class="bento-card reveal">
+          <div class="bento-icon">⚡</div>
+          <h3>Angular &amp; Interactive Web Apps</h3>
+          <p>Dynamic single-page applications with live filtering, shopping carts, booking forms, and clean TypeScript architecture.</p>
+        </div>
+
+        <!-- Standard Bento Card 2 -->
+        <div class="bento-card reveal">
+          <div class="bento-icon">🎯</div>
+          <h3>Campaign Landing Pages</h3>
+          <p>Focused single-page funnels designed for product launches, ad campaigns, and personal portfolios with clear calls to action.</p>
+        </div>
+
+        <!-- Standard Bento Card 3 -->
+        <div class="bento-card reveal">
+          <div class="bento-icon">🛠️</div>
+          <h3>UI Polish &amp; Rapid Bug Fixes</h3>
+          <p>Same-day responsive layout fixes, speed optimization, form repairs, and Vercel deployments for existing websites.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Projects Section -->
+  <!-- Live Projects Showcase -->
   <section id="projects" class="section bg-subtle">
     <div class="container">
-      <div class="section-head">
-        <span class="eyebrow">Portfolio</span>
-        <h2 class="section-title">Recent Live Projects</h2>
-        <p class="section-desc">Test any live demo below to experience the layout, responsiveness, and interactive features.</p>
+      <div class="section-head reveal">
+        <span class="eyebrow">Selected Work</span>
+        <h2 class="section-title">Interactive Live Demos</h2>
+        <p class="section-desc">Click any live demo below to test the user experience, responsiveness, and interactive features.</p>
       </div>
 
       <div class="grid-3">
         <!-- Project 1 -->
-        <article class="card project-card">
+        <article class="card project-card reveal">
           <div class="project-thumb thumb-amber">
+            <span class="thumb-badge">Featured Build</span>
             <span>Saffron &amp; Ember</span>
           </div>
           <div class="project-body">
-            <span class="project-tag">Featured • Angular App</span>
-            <h3>Saffron &amp; Ember — Restaurant App</h3>
-            <p>Fine dining web app with interactive menu filtering, takeaway order cart, and table reservations.</p>
-            <p class="tech-stack">Angular 18 • TypeScript • Tailwind CSS</p>
-            <a href="https://angular-restaurant-app-git-main-syntax-squad-team.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-link">Live Demo →</a>
+            <span class="project-tag">Angular 18 Web App</span>
+            <h3>Saffron &amp; Ember — Fine Dining</h3>
+            <p>Full restaurant platform with dietary menu filters, live takeaway cart, and table reservation management.</p>
+            <div class="project-footer">
+              <span class="tech-stack">Angular 18 • TypeScript • Tailwind</span>
+              <a href="https://angular-restaurant-app-git-main-syntax-squad-team.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-link">Live Demo ↗</a>
+            </div>
           </div>
         </article>
 
         <!-- Project 2 -->
-        <article class="card project-card">
+        <article class="card project-card reveal">
           <div class="project-thumb thumb-indigo">
             <span>OpsPanel UI</span>
           </div>
           <div class="project-body">
-            <span class="project-tag">SaaS Interface</span>
-            <h3>Business Dashboard UI</h3>
-            <p>Clean admin interface with searchable data tables, live KPI metrics, and responsive forms.</p>
-            <p class="tech-stack">Angular • TypeScript • Tailwind</p>
-            <a href="projects/dashboard.html" target="_blank" rel="noopener noreferrer" class="project-link">Live Demo →</a>
+            <span class="project-tag">SaaS Dashboard</span>
+            <h3>Business Analytics &amp; Admin UI</h3>
+            <p>Executive operations interface featuring searchable tables, live KPI cards, and structured data workflows.</p>
+            <div class="project-footer">
+              <span class="tech-stack">Angular • TypeScript • Tailwind</span>
+              <a href="projects/dashboard.html" target="_blank" rel="noopener noreferrer" class="project-link">Live Demo ↗</a>
+            </div>
           </div>
         </article>
 
         <!-- Project 3 -->
-        <article class="card project-card">
+        <article class="card project-card reveal">
           <div class="project-thumb thumb-blue">
             <span>UrbanGear Store</span>
           </div>
           <div class="project-body">
-            <span class="project-tag">E-Commerce</span>
-            <h3>Mini E-Commerce Store</h3>
-            <p>Product catalog with category filtering, slide-out shopping cart, and live order totals.</p>
-            <p class="tech-stack">HTML • CSS • JavaScript</p>
-            <a href="projects/storefront.html" target="_blank" rel="noopener noreferrer" class="project-link">Live Demo →</a>
+            <span class="project-tag">E-Commerce Storefront</span>
+            <h3>UrbanGear Retail Store</h3>
+            <p>Modern product catalog with instant category filtering, slide-out cart drawer, and real-time order totals.</p>
+            <div class="project-footer">
+              <span class="tech-stack">HTML5 • CSS3 • JavaScript</span>
+              <a href="projects/storefront.html" target="_blank" rel="noopener noreferrer" class="project-link">Live Demo ↗</a>
+            </div>
           </div>
         </article>
 
         <!-- Project 4 -->
-        <article class="card project-card">
+        <article class="card project-card reveal">
           <div class="project-thumb thumb-espresso">
             <span>Brew &amp; Bean</span>
           </div>
           <div class="project-body">
-            <span class="project-tag">Local Business</span>
-            <h3>Local Cafe Website</h3>
-            <p>Responsive 1-page site with interactive menu display, location map, and mobile navigation.</p>
-            <p class="tech-stack">HTML • CSS • JavaScript</p>
-            <a href="projects/cafe.html" target="_blank" rel="noopener noreferrer" class="project-link">Live Demo →</a>
+            <span class="project-tag">Hospitality &amp; Local</span>
+            <h3>Brew &amp; Bean Artisan Cafe</h3>
+            <p>Warm single-page hospitality site with interactive menu tabs, location details, and mobile navigation.</p>
+            <div class="project-footer">
+              <span class="tech-stack">HTML5 • CSS3 • JavaScript</span>
+              <a href="projects/cafe.html" target="_blank" rel="noopener noreferrer" class="project-link">Live Demo ↗</a>
+            </div>
           </div>
         </article>
 
         <!-- Project 5 -->
-        <article class="card project-card">
+        <article class="card project-card reveal">
           <div class="project-thumb thumb-dark">
             <span>Kiran Rao Studio</span>
           </div>
           <div class="project-body">
             <span class="project-tag">Personal Brand</span>
-            <h3>Creative Designer Portfolio</h3>
-            <p>Editorial personal portfolio template with case-study modal previews, category filters, and inquiry form.</p>
-            <p class="tech-stack">HTML • CSS • JavaScript</p>
-            <a href="projects/client-portfolio.html" target="_blank" rel="noopener noreferrer" class="project-link">Live Demo →</a>
+            <h3>Creative Director Portfolio</h3>
+            <p>Editorial portfolio showcase with interactive case-study modals, filterable work grid, and lead form.</p>
+            <div class="project-footer">
+              <span class="tech-stack">HTML5 • CSS3 • JavaScript</span>
+              <a href="projects/client-portfolio.html" target="_blank" rel="noopener noreferrer" class="project-link">Live Demo ↗</a>
+            </div>
           </div>
         </article>
 
         <!-- Project 6 -->
-        <article class="card project-card">
+        <article class="card project-card reveal">
           <div class="project-thumb thumb-sky">
             <span>PulseFlow SaaS</span>
           </div>
           <div class="project-body">
-            <span class="project-tag">Conversion Page</span>
-            <h3>Product Landing Page</h3>
-            <p>High-contrast promotional page with pricing tiers, trial modal, and interactive FAQ section.</p>
-            <p class="tech-stack">HTML • CSS • JavaScript</p>
-            <a href="projects/product.html" target="_blank" rel="noopener noreferrer" class="project-link">Live Demo →</a>
+            <span class="project-tag">Conversion Funnel</span>
+            <h3>PulseFlow Product Launch</h3>
+            <p>High-contrast SaaS landing page with interactive pricing comparison, trial modal, and expandable FAQ.</p>
+            <div class="project-footer">
+              <span class="tech-stack">HTML5 • CSS3 • JavaScript</span>
+              <a href="projects/product.html" target="_blank" rel="noopener noreferrer" class="project-link">Live Demo ↗</a>
+            </div>
           </div>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- Budget-Friendly Packages & Transparent Pricing Section -->
-  <section id="pricing" class="section">
+  <!-- 3-Step Client Process Section -->
+  <section id="process" class="section process-section">
     <div class="container">
-      <div class="section-head">
-        <span class="eyebrow">Budget-Friendly Offers</span>
-        <h2 class="section-title">Transparent Starter Packages</h2>
-        <p class="section-desc">Flexible plans built for startups, small businesses, and personal brands—pay only for what you need.</p>
+      <div class="section-head reveal">
+        <span class="eyebrow">How We Work</span>
+        <h2 class="section-title">From Idea to Live Website in 3 Steps</h2>
+        <p class="section-desc">Clear milestones, zero hidden fees, and live preview links throughout development.</p>
+      </div>
+
+      <div class="process-grid">
+        <div class="process-card reveal">
+          <span class="process-num">01</span>
+          <h3>Scope &amp; Fixed Quote</h3>
+          <p>Share your business goals or pick a starter plan below. You receive a clear timeline and exact price within 24 hours.</p>
+        </div>
+        <div class="process-card reveal">
+          <span class="process-num">02</span>
+          <h3>Design &amp; Interactive Build</h3>
+          <p>I craft your responsive pages, animations, and contact workflows with live staging links so you can review every detail.</p>
+        </div>
+        <div class="process-card reveal">
+          <span class="process-num">03</span>
+          <h3>Cloud Launch &amp; Handoff</h3>
+          <p>Your site goes live on fast global hosting with verified email notifications, WhatsApp routing, and full source ownership.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Transparent Pricing Section -->
+  <section id="pricing" class="section bg-subtle">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Transparent Pricing</span>
+        <h2 class="section-title">Starter Packages for Every Stage</h2>
+        <p class="section-desc">Honest, budget-friendly rates tailored for startups, local businesses, and growing brands.</p>
       </div>
 
       <div class="grid-3 pricing-grid">
         <!-- Tier 1 -->
-        <div class="card price-card">
+        <div class="card price-card reveal">
           <div class="price-top">
             <span class="plan-badge">Quick Launch</span>
             <h3>Landing Page &amp; UI Fixes</h3>
             <div class="price-amount">₹500 – ₹2,000</div>
-            <p class="price-note">Ideal for single-page promotions, bug fixes, and portfolio starters.</p>
+            <p class="price-note">Best for single-page promotions, bug fixes, and portfolio starters.</p>
           </div>
           <ul class="price-features">
             <li>✓ Responsive HTML/CSS/JS Webpage (₹500–₹1,500)</li>
@@ -241,7 +415,7 @@
         </div>
 
         <!-- Tier 2 (Popular) -->
-        <div class="card price-card featured-plan">
+        <div class="card price-card featured-plan reveal">
           <div class="popular-ribbon">Most Popular</div>
           <div class="price-top">
             <span class="plan-badge badge-primary">Business Growth</span>
@@ -261,12 +435,12 @@
         </div>
 
         <!-- Tier 3 -->
-        <div class="card price-card">
+        <div class="card price-card reveal">
           <div class="price-top">
             <span class="plan-badge">Custom &amp; End-to-End</span>
             <h3>Angular Apps &amp; Automation</h3>
             <div class="price-amount">₹3,000 – ₹7,000+</div>
-            <p class="price-note">Advanced frontend apps with backend email &amp; messaging workflows.</p>
+            <p class="price-note">Advanced frontend apps with automated email &amp; messaging workflows.</p>
           </div>
           <ul class="price-features">
             <li>✓ Angular / Frontend Web App (₹3,000–₹7,000)</li>
@@ -280,13 +454,13 @@
         </div>
       </div>
 
-      <!-- Professional Complexity & End-to-End Pricing Notice -->
-      <div class="pricing-callout">
+      <!-- Complexity Callout -->
+      <div class="pricing-callout reveal">
         <div class="callout-icon">💡</div>
         <div class="callout-content">
-          <h4>Need Complex End-to-End Features? (Backend Email, Auto-Replies &amp; WhatsApp Workflows)</h4>
+          <h4>Need Custom Backend Automation? (Auto-Replies &amp; WhatsApp Workflows)</h4>
           <p>
-            Starter prices above cover clean frontend builds. If your project requires <strong>custom backend logic, automated email notifications, instant client auto-replies, or end-to-end WhatsApp messaging support</strong>, pricing varies transparently based on workflow complexity and integrations. Share your exact requirements below for a clear, fixed quote before any work begins.
+            Starter prices cover clean frontend builds. If your project requires <strong>custom backend logic, automated email notifications, instant client receipts, or end-to-end WhatsApp messaging workflows</strong>, pricing scales transparently based on integration complexity. Share your requirements below for a fixed quote before work begins.
           </p>
         </div>
       </div>
@@ -294,34 +468,32 @@
   </section>
 
   <!-- Contact Section -->
-  <section id="contact" class="section bg-subtle">
+  <section id="contact" class="section">
     <div class="container">
       <div class="contact-layout">
 
-        <!-- Left Column: Direct Contact Options -->
-        <div class="contact-info">
-          <span class="eyebrow">Get In Touch</span>
-          <h2 class="section-title">Start a Project</h2>
+        <!-- Left Column: Direct Channels -->
+        <div class="contact-info reveal">
+          <span class="eyebrow">Start a Conversation</span>
+          <h2 class="section-title">Let’s Build Your Website</h2>
           <p class="contact-lead">
-            Have a website idea, business redesign, or end-to-end automation need? Message me on WhatsApp, tap Email to open your Gmail app, or submit the project form.
+            Submit the form to receive an instant submission confirmation with your project summary—or reach out directly on WhatsApp or Gmail.
           </p>
 
           <div class="contact-methods">
-            <!-- Direct Gmail / Email Link -->
             <a href="mailto:vedhanush4321@gmail.com?subject=Project%20Inquiry%20from%20Portfolio&body=Hi%20Dhanush%2C%0A%0AI%20would%20like%20to%20discuss%20a%20website%20project.%0A%0AName%3A%20%0ABudget%20%2F%20Plan%3A%20%0AProject%20Details%3A%20" class="method-card">
               <div class="method-icon email-bg">✉️</div>
               <div class="method-text">
-                <strong>Email (Opens Gmail App)</strong>
+                <strong>Direct Email (Gmail)</strong>
                 <span>vedhanush4321@gmail.com</span>
               </div>
               <span class="method-arrow">↗</span>
             </a>
 
-            <!-- Direct WhatsApp Link -->
             <a href="https://wa.me/919515569733?text=Hi%20Dhanush%2C%20I%20visited%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer" class="method-card">
               <div class="method-icon wa-bg">💬</div>
               <div class="method-text">
-                <strong>WhatsApp Direct Chat</strong>
+                <strong>WhatsApp Instant Chat</strong>
                 <span>+91 95155 69733</span>
               </div>
               <span class="method-arrow">↗</span>
@@ -339,23 +511,25 @@
           </div>
         </div>
 
-        <!-- Right Column: Interactive Project Form + Thank You + 404 Error State -->
-        <div class="contact-card-box">
+        <!-- Right Column: Interactive Project Form + Thank You + Fallback -->
+        <div class="contact-card-box reveal">
 
           <!-- 1. Active Form View -->
           <div id="formContainer">
-            <h3>Start Your Project</h3>
-            <p class="form-sub">Fill in your details—you will also receive an instant confirmation email.</p>
+            <h3>Project Inquiry Form</h3>
+            <p class="form-sub">Fill in your project details below for a fast response within 24 hours.</p>
 
             <form id="contactForm" class="contact-form">
-              <div class="form-group">
-                <label for="name">Your Name *</label>
-                <input type="text" id="name" name="name" placeholder="e.g. Rahul Sharma" required />
-              </div>
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="name">Your Name *</label>
+                  <input type="text" id="name" name="name" placeholder="e.g. Rahul Sharma" required />
+                </div>
 
-              <div class="form-group">
-                <label for="email">Your Email *</label>
-                <input type="email" id="email" name="email" placeholder="e.g. rahul@company.com" required />
+                <div class="form-group">
+                  <label for="email">Your Email *</label>
+                  <input type="email" id="email" name="email" placeholder="e.g. rahul@company.com" required />
+                </div>
               </div>
 
               <div class="form-group">
@@ -370,10 +544,10 @@
 
               <div class="form-group">
                 <label for="message">Project Details *</label>
-                <textarea id="message" name="message" rows="4" placeholder="Describe your website goals, pages needed, or email/WhatsApp features..." required></textarea>
+                <textarea id="message" name="message" rows="4" placeholder="Tell me about your business, pages needed, or email/WhatsApp features..." required></textarea>
               </div>
 
-              <button type="submit" id="submitBtn" class="btn-primary btn-full">Send Project Inquiry</button>
+              <button type="submit" id="submitBtn" class="btn-primary btn-full">Submit Project Inquiry →</button>
               <p id="formStatus" class="form-status"></p>
             </form>
           </div>
@@ -381,16 +555,16 @@
           <!-- 2. Thank You Confirmation View -->
           <div id="thankYouBox" class="state-box" hidden>
             <div class="state-badge badge-success">✓</div>
-            <h3>Thank You for Reaching Out!</h3>
+            <h3>Thank You! Form Submitted Successfully</h3>
             <p id="thankYouText" class="state-msg">
-              Your project inquiry has been received. I personally review every request and will reply to your email within <strong>24 hours</strong>.
+              Thank you! Your form has been submitted successfully. I have received your inquiry and will reply within <strong>24 hours</strong>.
             </p>
 
             <div class="thank-you-steps">
-              <p><strong>What happens next?</strong></p>
-              <ul>
-                <li>A confirmation copy has been sent to your email inbox.</li>
-                <li>I will review your scope and reply from <strong>vedhanush4321@gmail.com</strong> with timeline and quote details.</li>
+              <p><strong>Submitted Summary &amp; Next Steps:</strong></p>
+              <ul id="submittedSummaryList">
+                <li>Your inquiry has been delivered to <strong>vedhanush4321@gmail.com</strong>.</li>
+                <li>I will review your scope and reply within 24 hours with timeline and quote details.</li>
               </ul>
             </div>
 
@@ -404,12 +578,12 @@
             </div>
           </div>
 
-          <!-- 3. 404 / Technical Glitch Fallback View -->
+          <!-- 3. Direct Fallback View -->
           <div id="error404Box" class="state-box" hidden>
-            <div class="state-code">404</div>
-            <h3>Connection Hit a Technical Glitch</h3>
+            <div class="state-code">Offline Fallback</div>
+            <h3>Send Your Inquiry in One Tap</h3>
             <p id="error404Text" class="state-msg">
-              Our automated mail server couldn't complete that request right now. Don't worry—your message isn't lost. Reach me directly in one tap below:
+              The automated mail relay couldn't complete right now. Your details are pre-filled below—send them directly via WhatsApp or Gmail:
             </p>
 
             <div class="state-actions">
@@ -431,14 +605,58 @@
     </div>
   </section>
 
-  <!-- Footer -->
+  <!-- Executive Multi-Column Footer -->
   <footer class="footer">
-    <div class="container footer-inner">
-      <p>© 2026 V E Dhanush Kumar. Available for freelance &amp; custom web projects.</p>
-      <div class="footer-links">
-        <a href="mailto:vedhanush4321@gmail.com?subject=Project%20Inquiry">vedhanush4321@gmail.com</a>
-        <span>•</span>
-        <a href="https://wa.me/919515569733" target="_blank" rel="noopener noreferrer">+91 95155 69733</a>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="logo footer-logo">
+            <span class="logo-badge">&lt;/&gt;</span>
+            <div class="logo-text">
+              <strong>V E Dhanush Kumar</strong>
+              <span>Web &amp; Angular Studio &amp; MERN STACK </span>
+            </div>
+          </a>
+          <p>Building fast, trustworthy business websites, Angular applications, and automated customer communication workflows.</p>
+          <div class="footer-status">
+            <span class="pulse-dot"></span> Accepting new freelance projects for 2026
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="#services">Capabilities</a></li>
+            <li><a href="#projects">Live Demos</a></li>
+            <li><a href="#process">Work Process</a></li>
+            <li><a href="#pricing">Starter Packages</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Featured Work</h4>
+          <ul>
+            <li><a href="https://angular-restaurant-app-git-main-syntax-squad-team.vercel.app/" target="_blank" rel="noopener noreferrer">Saffron &amp; Ember App</a></li>
+            <li><a href="projects/dashboard.html" target="_blank" rel="noopener noreferrer">OpsPanel SaaS UI</a></li>
+            <li><a href="projects/storefront.html" target="_blank" rel="noopener noreferrer">UrbanGear Storefront</a></li>
+            <li><a href="projects/cafe.html" target="_blank" rel="noopener noreferrer">Brew &amp; Bean Cafe</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Direct Contact</h4>
+          <ul>
+            <li><a href="mailto:vedhanush4321@gmail.com">vedhanush4321@gmail.com</a></li>
+            <li><a href="https://wa.me/919515569733" target="_blank" rel="noopener noreferrer">+91 95155 69733 (WhatsApp)</a></li>
+            <li><a href="https://github.com/DhanushKumar-max" target="_blank" rel="noopener noreferrer">GitHub Profile ↗</a></li>
+            <li><a href="https://linkedin.com/in/dhanush-kumar-2b736823b" target="_blank" rel="noopener noreferrer">LinkedIn Profile ↗</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 V E Dhanush Kumar. All rights reserved.</p>
+        <p>Crafted with clean HTML, CSS, JavaScript &amp; Angular or React.</p>
       </div>
     </div>
   </footer>
@@ -451,7 +669,8 @@
     class="floating-wa"
     aria-label="Chat on WhatsApp"
   >
-    <span>💬 WhatsApp</span>
+    <span class="wa-pulse"></span>
+    <span>💬 Chat on WhatsApp</span>
   </a>
 
   <script src="script.js"></script>

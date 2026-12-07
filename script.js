@@ -1,182 +1,262 @@
-const MY_EMAIL = "vedhanush4321@gmail.com";
-const MY_WHATSAPP = "919515569733";
-const GOOGLE_SCRIPT_URL = "PASTE_YOUR_GOOGLE_WEB_APP_URL_HERE";
+/**
+ * V E Dhanush Kumar — 2026 Agency Portfolio Controller
+ * 100% Free Lead Capture via Web3Forms
+ */
 
-// 1. Copy Email Button
-const copyEmailBtn = document.getElementById("copyEmailBtn");
-const copyFeedback = document.getElementById("copyFeedback");
+const OWNER_EMAIL = 'vedhanush4321@gmail.com';
+const WHATSAPP_NUMBER = '919515569733';
+const WEB3FORMS_ACCESS_KEY = '80a05325-0631-4fa7-919b-e1e2e923f5cf';
 
-if (copyEmailBtn) {
-  copyEmailBtn.addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText(MY_EMAIL);
-      copyFeedback.textContent = `✓ Copied ${MY_EMAIL}`;
-      setTimeout(() => {
-        copyFeedback.textContent = "";
-      }, 3000);
-    } catch {
-      copyFeedback.textContent = MY_EMAIL;
+document.addEventListener('DOMContentLoaded', () => {
+  // Navigation & Mobile Menu Elements
+  const navbar = document.getElementById('navbar');
+  const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+  const navMenu = document.getElementById('navMenu');
+  const navItems = document.querySelectorAll('.nav-item');
+
+  // Pricing & Direct Contact Elements
+  const planButtons = document.querySelectorAll('.select-plan-btn');
+  const projectTypeSelect = document.getElementById('projectType');
+  const copyEmailBtn = document.getElementById('copyEmailBtn');
+  const copyFeedback = document.getElementById('copyFeedback');
+
+  // Form & State Views
+  const formContainer = document.getElementById('formContainer');
+  const contactForm = document.getElementById('contactForm');
+  const submitBtn = document.getElementById('submitBtn');
+  const formStatus = document.getElementById('formStatus');
+
+  const thankYouBox = document.getElementById('thankYouBox');
+  const thankYouText = document.getElementById('thankYouText');
+  const submittedSummaryList = document.getElementById('submittedSummaryList');
+  const thankYouWaBtn = document.getElementById('thankYouWaBtn');
+  const sendAnotherBtn = document.getElementById('sendAnotherBtn');
+
+  const error404Box = document.getElementById('error404Box');
+  const errorWaBtn = document.getElementById('errorWaBtn');
+  const errorMailBtn = document.getElementById('errorMailBtn');
+  const retryFormBtn = document.getElementById('retryFormBtn');
+
+  // 1. Smooth Scroll Reveal Observer
+  const revealElements = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    revealElements.forEach((el) => observer.observe(el));
+  } else {
+    revealElements.forEach((el) => el.classList.add('visible'));
+  }
+
+  // 2. Navbar Scroll Shadow & Active Section Highlight
+  const sections = document.querySelectorAll('section[id]');
+  window.addEventListener('scroll', () => {
+    if (navbar) {
+      navbar.classList.toggle('scrolled', window.scrollY > 14);
     }
-  });
-}
 
-// 2. Pricing Package Buttons -> Auto-Select Plan in Form
-document.querySelectorAll(".select-plan-btn").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    const selectedPlan = btn.dataset.plan;
-    const projectSelect = document.getElementById("projectType");
-    if (projectSelect && selectedPlan) {
-      for (const option of projectSelect.options) {
-        if (option.value === selectedPlan) {
-          option.selected = true;
-          break;
+    let currentId = '';
+    sections.forEach((sec) => {
+      if (window.scrollY >= sec.offsetTop - 140) {
+        currentId = sec.getAttribute('id') || '';
+      }
+    });
+
+    navItems.forEach((link) => {
+      link.classList.toggle('active', link.getAttribute('href') === `#${currentId}`);
+    });
+  });
+
+  // 3. Mobile Menu Toggle
+  if (mobileMenuBtn && navMenu) {
+    mobileMenuBtn.addEventListener('click', () => {
+      const isOpen = navMenu.classList.toggle('open');
+      mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    navItems.forEach((item) => {
+      item.addEventListener('click', () => {
+        navMenu.classList.remove('open');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+
+  // 4. Pricing Card Plan Auto-Selection
+  planButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const selectedPlan = btn.getAttribute('data-plan');
+      if (selectedPlan && projectTypeSelect) {
+        for (let i = 0; i < projectTypeSelect.options.length; i++) {
+          if (projectTypeSelect.options[i].value === selectedPlan) {
+            projectTypeSelect.selectedIndex = i;
+            break;
+          }
         }
       }
-    }
+      showFormView();
+    });
   });
-});
 
-// 3. Start a Project Form -> Dual Email Delivery + Thank You + 404 Error Fallback
-const contactForm = document.getElementById("contactForm");
-const formContainer = document.getElementById("formContainer");
-const thankYouBox = document.getElementById("thankYouBox");
-const thankYouText = document.getElementById("thankYouText");
-const thankYouWaBtn = document.getElementById("thankYouWaBtn");
-const error404Box = document.getElementById("error404Box");
-const errorWaBtn = document.getElementById("errorWaBtn");
-const errorMailBtn = document.getElementById("errorMailBtn");
-const sendAnotherBtn = document.getElementById("sendAnotherBtn");
-const retryFormBtn = document.getElementById("retryFormBtn");
-const submitBtn = document.getElementById("submitBtn");
+  // 5. Copy Email Address to Clipboard
+  if (copyEmailBtn) {
+    copyEmailBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(OWNER_EMAIL);
+        if (copyFeedback) copyFeedback.textContent = '✓ Copied to clipboard!';
+      } catch {
+        if (copyFeedback) copyFeedback.textContent = OWNER_EMAIL;
+      }
+      setTimeout(() => {
+        if (copyFeedback) copyFeedback.textContent = '';
+      }, 3000);
+    });
+  }
 
-if (contactForm) {
-  contactForm.addEventListener("submit", async (e) => {
-    e.preventDefault();
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
 
-    const name = document.getElementById("name").value.trim();
-    const email = document.getElementById("email").value.trim();
-    const projectType = document.getElementById("projectType").value;
-    const message = document.getElementById("message").value.trim();
-    const defaultBtnText = submitBtn.textContent;
+  function showFormView() {
+    if (formContainer) formContainer.hidden = false;
+    if (thankYouBox) thankYouBox.hidden = true;
+    if (error404Box) error404Box.hidden = true;
+  }
 
-    submitBtn.disabled = true;
-    submitBtn.textContent = "Sending Inquiry...";
+  function showThankYouView(payload) {
+    const waText = encodeURIComponent(
+      `Hi Dhanush, I just submitted an inquiry on your portfolio.\n\nName: ${payload.name}\nEmail: ${payload.email}\nPackage: ${payload.projectType}\nDetails: ${payload.message}`
+    );
 
-    const hasGoogleScript =
-      GOOGLE_SCRIPT_URL &&
-      GOOGLE_SCRIPT_URL.startsWith("https://script.google.com/");
+    if (thankYouText) {
+      thankYouText.innerHTML = `Thank you, <strong>${escapeHtml(payload.name)}</strong>! Your form has been submitted successfully. A summary of your inquiry has been recorded for <strong>${escapeHtml(payload.email)}</strong>, and I will reply within <strong>24 hours</strong>.`;
+    }
 
-    try {
-      if (hasGoogleScript) {
-        // Sends BOTH your inquiry email AND the client's Thank You auto-reply via Gmail
-        await fetch(GOOGLE_SCRIPT_URL, {
-          method: "POST",
-          mode: "no-cors",
+    if (submittedSummaryList) {
+      submittedSummaryList.innerHTML = `
+        <li><strong>Selected Package:</strong> ${escapeHtml(payload.projectType)}</li>
+        <li><strong>Your Inquiry:</strong> ${escapeHtml(payload.message)}</li>
+        <li><strong>Next Step:</strong> I will review your scope and reply from <strong>${OWNER_EMAIL}</strong> within 24 hours.</li>
+      `;
+    }
+
+    if (thankYouWaBtn) {
+      thankYouWaBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${waText}`;
+    }
+
+    if (formContainer) formContainer.hidden = true;
+    if (error404Box) error404Box.hidden = true;
+    if (thankYouBox) thankYouBox.hidden = false;
+  }
+
+  function showFallbackView(payload) {
+    const encodedText = encodeURIComponent(
+      `Hi Dhanush,\n\nName: ${payload.name}\nEmail: ${payload.email}\nPackage: ${payload.projectType}\nDetails: ${payload.message}`
+    );
+    const subject = encodeURIComponent(`Project Inquiry: ${payload.projectType}`);
+
+    if (errorWaBtn) errorWaBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedText}`;
+    if (errorMailBtn) errorMailBtn.href = `mailto:${OWNER_EMAIL}?subject=${subject}&body=${encodedText}`;
+
+    if (formContainer) formContainer.hidden = true;
+    if (thankYouBox) thankYouBox.hidden = true;
+    if (error404Box) error404Box.hidden = false;
+  }
+
+  if (sendAnotherBtn) {
+    sendAnotherBtn.addEventListener('click', () => {
+      if (contactForm) contactForm.reset();
+      if (formStatus) {
+        formStatus.textContent = '';
+        formStatus.classList.remove('error');
+      }
+      showFormView();
+    });
+  }
+
+  if (retryFormBtn) {
+    retryFormBtn.addEventListener('click', () => {
+      if (formStatus) {
+        formStatus.textContent = '';
+        formStatus.classList.remove('error');
+      }
+      showFormView();
+    });
+  }
+
+  // 6. Form Submit Handler
+  if (contactForm) {
+    contactForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const payload = {
+        name: document.getElementById('name').value.trim(),
+        email: document.getElementById('email').value.trim(),
+        projectType: projectTypeSelect ? projectTypeSelect.value : 'Website Project',
+        message: document.getElementById('message').value.trim()
+      };
+
+      if (!payload.name || !payload.email || !payload.message) {
+        if (formStatus) {
+          formStatus.textContent = 'Please complete all required fields.';
+          formStatus.classList.add('error');
+        }
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Submitting Inquiry...';
+      if (formStatus) {
+        formStatus.classList.remove('error');
+        formStatus.textContent = 'Sending your inquiry...';
+      }
+
+      try {
+        const response = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
           headers: {
-            "Content-Type": "text/plain;charset=utf-8"
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
           },
           body: JSON.stringify({
-            name: name,
-            email: email,
-            project_type: projectType,
-            message: message
-          })
-        });
-      } else {
-        // Fallback: Uses FormSubmit relay until Google Apps Script URL is pasted
-        const response = await fetch(`https://formsubmit.co/ajax/${MY_EMAIL}`, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Accept: "application/json"
-          },
-          body: JSON.stringify({
-            name: name,
-            email: email,
-            project_type: projectType,
-            message: message,
-            _replyto: email,
-            _subject: `Portfolio Inquiry (${projectType}) from ${name}`,
-            _captcha: "false",
-            _template: "basic"
+            access_key: WEB3FORMS_ACCESS_KEY,
+            subject: `New Portfolio Lead: ${payload.name} — ${payload.projectType}`,
+            from_name: 'V E Dhanush Kumar Portfolio',
+            name: payload.name,
+            email: payload.email,
+            replyto: payload.email,
+            package: payload.projectType,
+            message: payload.message
           })
         });
 
         const result = await response.json();
-        if (!response.ok || result.success === "false" || result.success === false) {
-          throw new Error("Form relay failed");
+        if (!response.ok || !result.success) {
+          throw new Error(result.message || 'Submission failed');
         }
+
+        contactForm.reset();
+        if (formStatus) formStatus.textContent = '';
+        showThankYouView(payload);
+      } catch (err) {
+        console.error('Submission error:', err);
+        showFallbackView(payload);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Submit Project Inquiry →';
       }
-
-      contactForm.reset();
-      showThankYouScreen(name, email, projectType);
-    } catch {
-      show404ErrorScreen(name, email, projectType, message);
-    } finally {
-      submitBtn.disabled = false;
-      submitBtn.textContent = defaultBtnText;
-    }
-  });
-}
-
-function showThankYouScreen(name, email, projectType) {
-  if (thankYouWaBtn) {
-    const waMsg = encodeURIComponent(
-      `Hi Dhanush, I'm ${name}. I just submitted a ${projectType} inquiry on your portfolio (${email}).`
-    );
-    thankYouWaBtn.href = `https://wa.me/${MY_WHATSAPP}?text=${waMsg}`;
+    });
   }
-
-  if (thankYouText) {
-    thankYouText.innerHTML = `Thank you, <strong>${escapeHtml(name)}</strong>! Your <strong>${escapeHtml(projectType)}</strong> inquiry has been received, and a confirmation email has been sent to <strong>${escapeHtml(email)}</strong>. I will reply within <strong>24 hours</strong>.`;
-  }
-
-  formContainer.hidden = true;
-  error404Box.hidden = true;
-  thankYouBox.hidden = false;
-}
-
-function show404ErrorScreen(name, email, projectType, message) {
-  const waMsg = encodeURIComponent(
-    `Hi Dhanush, I'm ${name} (${email}). I tried submitting a ${projectType} inquiry on your site:\n\n${message}`
-  );
-  const mailSubject = encodeURIComponent(`Project Inquiry (${projectType}) from ${name}`);
-  const mailBody = encodeURIComponent(
-    `Client Name: ${name}\nClient Email: ${email}\nPackage: ${projectType}\n\nProject Details:\n${message}`
-  );
-
-  if (errorWaBtn) {
-    errorWaBtn.href = `https://wa.me/${MY_WHATSAPP}?text=${waMsg}`;
-  }
-  if (errorMailBtn) {
-    errorMailBtn.href = `mailto:${MY_EMAIL}?subject=${mailSubject}&body=${mailBody}`;
-  }
-
-  formContainer.hidden = true;
-  thankYouBox.hidden = true;
-  error404Box.hidden = false;
-}
-
-function escapeHtml(str) {
-  return str.replace(/[&<>"']/g, (char) => {
-    const map = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
-    return map[char];
-  });
-}
-
-if (sendAnotherBtn) {
-  sendAnotherBtn.addEventListener("click", () => {
-    contactForm.reset();
-    thankYouBox.hidden = true;
-    error404Box.hidden = true;
-    formContainer.hidden = false;
-  });
-}
-
-if (retryFormBtn) {
-  retryFormBtn.addEventListener("click", () => {
-    error404Box.hidden = true;
-    thankYouBox.hidden = true;
-    formContainer.hidden = false;
-  });
-}
+});
